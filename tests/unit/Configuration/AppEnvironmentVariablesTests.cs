@@ -84,9 +84,9 @@ public class AppEnvironmentVariablesTests
     public void TranslateKeepsAFlatKeyFlat()
     {
         var translated = AppEnvironmentVariables.Translate(
-            new Hashtable { ["AppDbConString"] = "Host=db;Database=techieblog" });
+            new Hashtable { ["AppDbConString"] = "Host=db;Database=appdb" });
 
-        Assert.Equal("Host=db;Database=techieblog", translated["AppDbConString"]);
+        Assert.Equal("Host=db;Database=appdb", translated["AppDbConString"]);
     }
 
     /// <summary>

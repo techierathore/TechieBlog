@@ -64,6 +64,8 @@ public sealed class ThrowawaySiteRun : IClassFixture<TempDatabase>
         Assert.StartsWith("tbtest_", databaseName, StringComparison.Ordinal);
 
         await SeedPostsAsync(connectionString);
+        await SeedMarkerPostAsync(connectionString, databaseName);
+        await PrepareAdminAsync(connectionString);
 
         var start = new ProcessStartInfo("bash", new[] { "-c", command! }) { UseShellExecute = false };
         start.Environment["AppDbConString"] = connectionString;
@@ -72,6 +74,60 @@ public sealed class ThrowawaySiteRun : IClassFixture<TempDatabase>
         await process.WaitForExitAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(0, process.ExitCode);
+    }
+
+    /// <summary>
+    /// Publishes the marker post the browser-test guards look for (owner rule, 2026-11-30).
+    /// </summary>
+    /// <remarks>
+    /// Its slug is the database name with hyphens and its body carries the name, so a site that serves
+    /// <c>/post/&lt;slug&gt;</c> with the name in it reads this database and no other
+    /// (<c>tests/verify/_testdb.ts</c>, <c>seed/_testdb.mjs</c>, <c>seed/_testdb.sh</c>). Dated in 2001
+    /// so it sorts after every sample post and changes no first page.
+    /// </remarks>
+    /// <param name="connectionString">The throwaway database.</param>
+    /// <param name="databaseName">Its name.</param>
+    /// <returns>A task that completes when the post is written.</returns>
+    private static async Task SeedMarkerPostAsync(string connectionString, string databaseName)
+    {
+        var owner = (await new BlogUserRepo(connectionString).GetAllAsync()).OrderByDescending(u => u.IsSiteOwner).First();
+        var category = (await new CategoryRepo(connectionString).GetAllAsync()).OrderBy(c => c.CategoryId).First();
+        var publishedOn = new DateTime(2001, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        await new BlogPostRepo(connectionString).InsertToGetIdAsync(new BlogPost
+        {
+            Title = "Throwaway database marker",
+            Slug = databaseName.Replace('_', '-'),
+            Abstract = $"Marker of the throwaway test database {databaseName}.",
+            PostContent = $"This site reads the throwaway test database {databaseName}.",
+            UserID = owner.UserId,
+            Tags = "Architecture",
+            CategoryId = (int)category.CategoryId,
+            CreatedOn = publishedOn,
+            PublishedOn = publishedOn,
+            Published = true
+        });
+    }
+
+    /// <summary>
+    /// Gives the throwaway database's site owner a known test password with no forced change.
+    /// </summary>
+    /// <remarks>
+    /// A fresh database flags every seeded account to change its password at first sign-in
+    /// (REQ-NFR-023). The browser checks sign in as test user 1 with the password in
+    /// <c>TB_ADMIN_PASSWORD</c> (default <c>VerifyAdmin#2026</c>, as the UsageGuide lists), so the
+    /// throwaway copy of that account is given it through the application's own credential repository.
+    /// This touches only the throwaway database.
+    /// </remarks>
+    /// <param name="connectionString">The throwaway database.</param>
+    /// <returns>A task that completes when the credential is written.</returns>
+    private static async Task PrepareAdminAsync(string connectionString)
+    {
+        var password = Environment.GetEnvironmentVariable("TB_ADMIN_PASSWORD");
+        if (string.IsNullOrWhiteSpace(password))
+            password = "VerifyAdmin#2026";
+
+        var owner = (await new BlogUserRepo(connectionString).GetAllAsync()).OrderByDescending(u => u.IsSiteOwner).First();
+        await new UserCredentialRepo(connectionString).UpdatePasswordHashAsync(owner.UserId, PasswordHasher.HashPassword(password), false);
     }
 
     /// <summary>

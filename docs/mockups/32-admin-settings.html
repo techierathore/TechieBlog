@@ -6,7 +6,7 @@
     Admin shell     → TbSidebar (inset, NO identity foot) + TbBreadcrumb topbar +
                       theme TbToggle + TbDropdownMenu account menu in the topbar
                       (signed-in identity, My Profile, Log Out)
-    Section tabs    → TbTabs (General · Blog · Comments · Email (SMTP) · Theme · Storage)
+    Section tabs    → TbTabs (General · Blog · Comments · Email (SMTP) · Theme · SEO & Social · Storage)
     General card    → TbCard + TbInput (site title, tagline) + TbNumericInput (posts/page)
     Theme card      → TbCard + TbSelect (site theme) + preview swatch row (plain divs)
     Comments card   → TbCard + TbSwitch (require approval, on)
@@ -154,6 +154,7 @@
         <span class="tab">Comments</span>
         <span class="tab">Email (SMTP)</span>
         <span class="tab">Theme</span>
+        <span class="tab">SEO &amp; Social</span>
         <span class="tab">Storage</span>
       </div>
 
@@ -246,6 +247,17 @@
             <button class="btn btn-outline btn-sm">
               <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></svg> Send test email</button>
           </div>
+        </div>
+      </div>
+
+      <!-- SEO & Social tab — Social links box (BRD-118). Drawn here below the General tab's boxes. -->
+      <div class="card" style="margin-top:20px;max-width:640px" data-testid="settings-social-card" data-tf-state="seo-tab">
+        <div class="card-header"><div class="card-title">Social links</div><div class="card-desc">SEO &amp; Social tab. Shown in the resume.</div></div>
+        <div class="card-content">
+          <div class="field"><label class="label">X / Twitter URL</label><input class="input mono" data-testid="twitter-url" value="https://x.com/ravirathore"></div>
+          <div class="field"><label class="label">LinkedIn URL</label><input class="input mono" data-testid="linkedin-url" value="https://linkedin.com/in/ravirathore"></div>
+          <div class="field"><label class="label">GitHub URL</label><input class="input mono" data-testid="github-url" value="https://github.com/ravirathore"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Booking link</label><input class="input mono" data-testid="booking-url" value="https://cal.com/ravirathore" placeholder="https://cal.com/yourname"></div>
         </div>
       </div>
 

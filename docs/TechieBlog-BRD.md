@@ -141,7 +141,7 @@ BRD-94…BRD-97).
 
 Written by the status gate after every build, verify and handoff; not by hand.
 
-**Snapshot as of 2026-11-27.** Live per-requirement status: `PROJECT-STATUS.md` and the Requirements Status table in `docs/TechieBlog-Checklist.md`.
+**Snapshot as of 2026-11-30.** Live per-requirement status: `PROJECT-STATUS.md` and the Requirements Status table in `docs/TechieBlog-Checklist.md`.
 
 | Screen | Requirements | Verified | Open | Status |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ Written by the status gate after every build, verify and handoff; not by hand.
 | Functional requirements | 49 | 49 | 0 | Done |
 | Non-functional | 37 | 37 | 0 | Done |
 | Unmapped | 25 | 25 | 0 | Done |
-| Other | 6 | 6 | 0 | Done |
+| Other | 10 | 10 | 0 | Done |
 | Site Settings | 1 | 1 | 0 | Done |
 | Admin Dashboard | 1 | 1 | 0 | Done |
 | Post page | 2 | 2 | 0 | Done |
@@ -333,7 +333,7 @@ Password* screens (mockups 14–16). As built, editing and password change live 
 profile surface. The *My Comments* history page was **retired from scope** on 2026-08-06
 (~~BRD-13~~) along with reader accounts, so it is not a gap.
 
-**Requirements:** BRD-11, BRD-12
+**Requirements:** BRD-11, BRD-12, BRD-118
 
 ### F-POST: Post authoring & CRUD
 
@@ -617,7 +617,7 @@ flowchart TB
   Owner --> Contact["contact — email, phone, location, socials"]
 ```
 
-**Requirements:** BRD-49, BRD-50, BRD-51, BRD-52
+**Requirements:** BRD-49, BRD-50, BRD-51, BRD-52, BRD-119
 
 ### ~~F-AUTHOR: Multi-author profiles~~ — REMOVED 2026-08-06
 
@@ -750,7 +750,7 @@ configuration and storage-provider settings.
 | Site settings | `/settings` | All site configuration, `AdminOnly` |
 | (all admin pages) | see F-* above | Reached through `AdminLayout` navigation |
 
-**Requirements:** BRD-69, BRD-70
+**Requirements:** BRD-69, BRD-70, BRD-118
 
 ### F-TPL: Template distribution & developer experience
 
@@ -990,6 +990,9 @@ owner's say, since it is not part of the approved set named here.
 - **BRD-115** — A Blog page at `/blog` shall list every published post, newest first, as tiles like the home page's latest articles, with paging; "Blog" shall be second in the site menu (after Home) on the website and in the phone menu, the home page's "browse all articles" link shall open it, and `/blog` shall be in `sitemap.xml` — screen: Blog, mockup [45-blog](mockups/45-blog.html) *(F-PUB)* <!-- added 2026-11-26 -->
 - **BRD-116** — Every box on a public page that has no heading (rating, author, related-post and listing tiles) shall keep the same space above its content as below it, in light and dark mode and at phone width — screen: Post view and the listing pages, mockup [02-post-view](mockups/02-post-view.html) *(F-PUB)* <!-- added 2026-11-26 -->
 - **BRD-117** — The usage guide's "Set up mail" shall say when a change takes effect: a save in the website's admin on the next mail, a save from BlogApp on the live site within ten minutes; and link the Brevo set-up guide *(F-ADMIN)* <!-- added 2026-11-26 -->
+- **BRD-118** — Manage profile and Site Settings (SEO & Social tab) shall each have a "Booking link" field beside LinkedIn, X and GitHub, saved and reloaded exactly as those three are (the profile's in the user's own record, the site's in the site settings); a blank field is allowed — screens: Manage profile, mockup [35-manage-profile](mockups/35-manage-profile.html); Site settings, mockup [32-admin-settings](mockups/32-admin-settings.html) *(F-PROF, F-ADMIN)* <!-- added 2026-11-30 -->
+- **BRD-119** — Wherever the site shows the owner's LinkedIn, X and GitHub links — the résumé hero and contact block (on Résumé and on Home) and About's "Connect With Us" row — it shall also show the booking link with a calendar icon and the words "Book a call", opening in a new tab; the link shown is the site owner's profile Booking link, or the Site Settings one when the profile's is blank; when both are blank nothing is shown — screens: Home, mockup [01-home](mockups/01-home.html); Résumé, mockup [10-resume](mockups/10-resume.html); About, mockup [08-about](mockups/08-about.html) *(F-RESUME, F-PUB)* <!-- added 2026-11-30 -->
+- **BRD-120** — The website and BlogApp shall run TrBlazeUI 2.2.8 (both packages, all three projects), and after the update every screen shall still match its mockup: a card's content keeps the space above it that the mockup draws, whether or not it has a heading — every screen with a mockup *(F-OPS, F-PUB)* <!-- added 2026-11-30 -->
 
 ## 11. Non-functional requirements
 

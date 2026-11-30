@@ -10,6 +10,7 @@
  */
 import { execSync } from 'child_process';
 import { Locator, Page, expect } from '@playwright/test';
+import { testDbName } from './_testdb';
 
 export const SHOTS = '.verify/shots/engage';
 
@@ -23,7 +24,7 @@ export const mail = (tag: string) => `${MAIL_PREFIX}${tag}@${MAIL_DOMAIN}`;
 
 /** Runs a read-only (or evidence-gathering) statement inside the shared WinPostgre container. */
 export function psql(sql: string): string {
-  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F'|' -c ${JSON.stringify(sql)}`;
+  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F'|' -c ${JSON.stringify(sql)}`;
   return execSync(cmd, { encoding: 'utf8' }).trim();
 }
 

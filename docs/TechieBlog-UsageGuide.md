@@ -250,18 +250,23 @@ Screen-to-code map and screenshots: `docs/TechieBlog-DevGuide.md`.
 - **Expected:** the probe passes; with SFTP media storage the image appears on the website; Analytics, the ratings dialog and Copy numbers behave as on the website.
 - **Covers:** REQ-UI-051, REQ-UI-063, REQ-UI-064, REQ-FN-062
 
+### Booking link (`/admin/profile`, `/settings` SEO & Social tab, `/`, `/resume`, `/about`) — added 2026-11-30
+- **Sign in as:** 1, then none
+- **Steps:** 1) Manage profile → Social links → **Booking link**: type your booking page; save 2) as a reader open Home, Résumé and About 3) blank the profile's link; put one in Settings → SEO & Social → **Booking link**; save 4) reload the three pages 5) blank both.
+- **Expected:** 2) "Book a call" with a calendar icon in the résumé hero, the Contact box (Home and Résumé) and About, opening your page in a new tab 4) the same, with the Settings link 5) no "Book a call" anywhere.
+- **Covers:** REQ-FN-064, REQ-UI-076, REQ-UI-077
+
 ## Automated tests
 
 ```
 cmd.exe /c "dotnet test tests\TechieBlog.Tests\TechieBlog.Tests.csproj"
-BASE_URL=http://localhost:5399 TB_BASE=http://localhost:5399 npx playwright test
 ```
-Unit, integration and source-convention tests (1 571 passing on 2026-11-21), then the Playwright browser specs in `tests/verify` against a running host. The 2026-11-21 rows have `req-ui-066-071-ratings-analytics.spec.ts` (website) and `req-ui-066-071-blogapp.spec.ts` (BlogApp, launched with `--profile` so it never opens the saved connection).
+Unit, integration and source-convention tests (1 627 passing, 8 skipped on 2026-11-30). Browser specs in `tests/verify` run only on a throwaway `tbtest_` database: `ThrowawaySiteRun` makes it, boots nothing itself, runs the command in `TechieBlogSiteCheckCommand` with `TB_SMOKE_DB` set, and drops it; Playwright refuses to start unless the site serves that database's marker post, and every test helper refuses the name `TechieBlog` (gate `TestDatabaseIsolationTests`). Example run: `tests/.artifacts/build-phase-20261130/throwaway.sh`.
 
 ## Known limitations
 
-- **Admin posts list: search and row Delete crash the page** ("Something went wrong"). TrBlazeUI 2.2.1 `SelectValue`, TR-077; REQ-UI-017.
-- **Not yet re-verified:** REQ-UI-025, REQ-FN-031 (BRD-57: deactivate, not remove), REQ-UI-047 (sidebar active item on TrBlazeUI 2.2.1).
+- **Text typed in a form's first seconds can be lost** while the page becomes live; wait for the page to settle (all forms, found 2026-11-30).
+- **About's GitHub, Twitter and LinkedIn buttons open the bare sites**, not your profiles; only "Book a call" uses your link.
 - **Found by reading the code on 2026-11-02, not reproduced** (DevGuide Known issues): an Author could open and edit any post (REQ-UI-016, fixed 2026-11-05: the editor and the preview now refuse another author's post); search filters are not applied (REQ-UI-011); tag links can miss the archive (REQ-UI-007); scheduled publish drops series membership (REQ-FN-016); "Pending Comments" counts rejected and spam (REQ-FN-036).
 - **TF-002:** the boot script's NAT-mode WSL fix is untested here; this machine now runs mirrored networking.
 - **Mail is set on the Settings screen** (REQ-FN-033, 2026-11-26): real delivery is proven against a local mail catcher, not yet against Gmail or the live mail host — the owner's first "Send test mail" after deploy is that check. Port 465 is not supported; use 587.

@@ -493,6 +493,23 @@ mount; DbUp runs automatically on boot, so the app account needs DDL rights on f
   table — nullable and without a default, so the migration is a metadata-only change and is safe on
   a live database.
 
+- **ADR-019 — Booking link beside the social links; TrBlazeUI 2.2.8** (2026-11-30, BRD-118…120,
+  status *planned*). Reason: the owner takes bookings on a scheduling page and wants it offered
+  wherever LinkedIn, X and GitHub are; the new TrBlazeUI changes card body spacing. Decisions:
+  (a) **Stored as the other three are.** Profile: migration `034-BookingLink.sql` adds
+  `BlogUser.BookingUrl VARCHAR(255) NULL` and recreates every function that takes or returns
+  `LinkedInUrl` with the new column beside it; `AppUser.BookingUrl`, `AuthSvc`'s profile update and
+  `ManageProfile` carry it. Site: setting `Social.BookingUrl` (blank seed, group Social) through
+  `SiteSettingKeys`, `SiteSettings` and `SiteSettingsMapper`, edited on the SEO & Social tab.
+  (b) **One link shown.** A pure resolver returns the site owner's profile value, else the site
+  setting, else nothing; `ResumeHero`, `ResumeContact` (Résumé and Home) and About render
+  calendar icon + "Book a call" (`target="_blank"`, `rel="noopener"`) only when it returns a value.
+  The footer carries no social links, so it carries none. (c) **TrBlazeUI 2.2.8** for both packages in
+  `BlogUI`, `TechieBlog` and `BlogApp`. 2.2.8's class merger lets a caller's `p-N` replace the
+  default `pt-0` of `CardContent`/`CardFooter` (TR-078 fixed upstream), so a body under a header
+  that names `p-N` gains top space; such bodies name `pt-0` explicitly where the mockup draws none.
+  Consequence: one nullable column (metadata-only, safe on a live database) and one setting row.
+
 ## 8. Target architecture — planned deltas
 
 Everything below is **designed but not built**. It is carried forward verbatim in intent from

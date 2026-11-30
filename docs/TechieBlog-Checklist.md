@@ -221,9 +221,13 @@ portfolio home *(added 2026-08-06)* · **10** BlogApp desktop admin *(added 2026
 | REQ-UI-072 | Send test mail from Settings (website and BlogApp) | Verified | 100% | 2026-11-26 verify: PASS — test `REQ-UI-072 send test mail shows the refusal when nothing ans`; Site Settings renders and looks right @1280/390 in light and dark mode; mockup-parity UNGRADEABLE (add data-testid anchors to the mockup) | [d](#d-req-ui-072) |
 | REQ-UI-073 | Admin dashboard warns while no mail server is set | Verified | 100% | 2026-11-26 verify: PASS — test `REQ-UI-073 the dashboard warns while no mail server is set`; Admin Dashboard renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-073) |
 | REQ-NFR-045 | Whole confirmation journey proven against a mail catcher | Verified | 100% | 2026-11-26 verify: PASS — test `REQ-NFR-045 subscription journey: the mail arrives at the ca` | [d](#d-req-nfr-045) |
-| REQ-UI-074 | Header-less boxes keep their top padding | Verified | 100% | 2026-11-27 verify: PASS — test `REQ-UI-074 a header-less CardContent with its own padding na`; Post view renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-074) |
+| REQ-UI-074 | Header-less boxes keep their top padding | Verified | 100% | 2026-11-30 verify: PASS — test `REQ-UI-074 a header-less CardContent with its own padding na`; Post view renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-074) |
 | REQ-UI-075 | Blog page lists every published post | Verified | 100% | 2026-11-27 verify: PASS — test `REQ-UI-075 Blog is second in the desktop menu, after Home`; Blog renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-075) |
 | REQ-NFR-046 | Usage guide says when a mail change takes effect | Verified | 100% | 2026-11-27 verify: PASS — test `REQ-NFR-046 Set up mail says when a change takes effect and ` | [d](#d-req-nfr-046) |
+| REQ-FN-064 | Booking link stored with the profile and the site settings | Verified | 100% | 2026-11-30 verify: PASS — test `REQ-FN-064 a saved Booking link reloads on both screens and `; Site Settings renders and looks right @1280/390 in light and dark mode; mockup-parity UNGRADEABLE (add data-testid anchors to the mockup) | [d](#d-req-fn-064) |
+| REQ-UI-076 | "Booking link" field on Manage profile and Site Settings | Verified | 100% | 2026-11-30 verify: PASS — test `REQ-UI-076 Manage profile and Settings each have a Booking l`; Manage Profile renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-076) |
+| REQ-UI-077 | "Book a call" link shown beside LinkedIn, X and GitHub | Verified | 100% | 2026-11-30 verify: PASS — test `REQ-UI-077 Book a call shows the profile link, else the Sett`; Resume renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-077) |
+| REQ-UI-078 | TrBlazeUI 2.2.8; every screen still matches its mockup | Verified | 100% | 2026-11-30 verify: PASS — test `REQ-UI-078 the headered padding scan matches a synthetic vio`; Post view renders and looks right @1280/390 in light and dark mode; matches its mockup | [d](#d-req-ui-078) |
 
 **Status values:** `Not Started` · `In Progress` · `Implemented` (code done, not yet verified) ·
 `Verified` (self-smoke or verifier PASS) · `Done (pre-existing)` (migrated from an earlier dev plan as
@@ -1084,7 +1088,25 @@ are marked `N/A (removed)` and kept for traceability; IDs are never reused.
   - *Acceptance:* When a reader arrives at a post from another site, then Analytics' "Where readers came from" card lists that site's name with its view count.
   - *Also:* the card is `analytics-referrer-card`; a view with no `Referer` is counted under "Direct or unknown"; migration `033-PostViewReferrer.sql` adds a nullable column only; the stored value is the host, never a path or query.
 
+<a id="d-req-fn-064"></a>
+- **REQ-FN-064** — Booking link stored with the profile and the site settings. *BRD:* BRD-118 · *Mockup:* mockups/35-manage-profile.html
+  - *Acceptance:* When an Admin saves a Booking link on Manage profile and on Site Settings, then reopening each screen shows the saved value, and a blank save stores blank.
+  - *Also:* profile value in a new nullable `BlogUser.BookingUrl` column carried by every procedure that carries `LinkedInUrl` (migration `034-BookingLink.sql`); site value in the setting `Social.BookingUrl` (blank by default, group Social); trimmed like the other three; BlogApp saves through the same code.
 
+<a id="d-req-ui-076"></a>
+- **REQ-UI-076** — "Booking link" field on Manage profile and Site Settings. *BRD:* BRD-118 · *Mockup:* mockups/35-manage-profile.html
+  - *Acceptance:* When an Admin opens Manage profile or Site Settings (SEO & Social tab), then a "Booking link" field sits beside LinkedIn, X and GitHub in the Social links box.
+  - *Also:* hooks `booking-input` (profile) and `booking-url` (settings); URL input, placeholder `https://cal.com/yourname`; the Site Settings mockup is [32-admin-settings](mockups/32-admin-settings.html) (SEO & Social tab drawn below the General tab).
+
+<a id="d-req-ui-077"></a>
+- **REQ-UI-077** — "Book a call" link shown beside LinkedIn, X and GitHub. *BRD:* BRD-119 · *Mockup:* mockups/10-resume.html
+  - *Acceptance:* When a reader opens Résumé, Home or About with a booking link set, then "Book a call" with a calendar icon links to it; with none set it is absent.
+  - *Also:* places: résumé hero social row (`social-booking`), résumé contact block (`contact-booking`, on Résumé and Home), About "Connect With Us" row (`about-booking`); the link is the site owner's profile value, else the Site Settings value; the footer shows no social links today, so it gets none; mockups [01-home](mockups/01-home.html), [08-about](mockups/08-about.html).
+
+<a id="d-req-ui-078"></a>
+- **REQ-UI-078** — TrBlazeUI 2.2.8; every screen still matches its mockup. *BRD:* BRD-120 · *Mockup:* mockups/02-post-view.html
+  - *Acceptance:* When a reader or an Admin opens any screen with a mockup on TrBlazeUI 2.2.8, then each card's content has the space above it that the mockup draws.
+  - *Also:* 2.2.8 lets a card body's own `p-N` replace the default `pt-0` (TR-078 fixed upstream), so a body under a heading that names `p-N` gains top space; every such body is measured before and after the update and put back to its mockup; both packages, all three projects.
 
 ## Site Settings
 

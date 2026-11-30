@@ -148,6 +148,12 @@ public class SiteSettings
     public string LinkedInUrl { get; set; } = string.Empty;
 
     /// <summary>
+    /// Site-wide appointment-booking link; the fallback shown when the site owner's own profile has
+    /// none (REQ-FN-064, BRD-119).
+    /// </summary>
+    public string BookingUrl { get; set; } = string.Empty;
+
+    /// <summary>
     /// Public GitHub profile URL.
     /// </summary>
     public string GitHubUrl { get; set; } = string.Empty;
@@ -207,6 +213,7 @@ public class SiteSettings
             MetaKeywords = MetaKeywords,
             TwitterUrl = TwitterUrl,
             LinkedInUrl = LinkedInUrl,
+            BookingUrl = BookingUrl,
             GitHubUrl = GitHubUrl,
             Smtp = Smtp?.Clone() ?? new SmtpSettings(),
             Storage = Storage?.Clone() ?? new StorageSettings(),

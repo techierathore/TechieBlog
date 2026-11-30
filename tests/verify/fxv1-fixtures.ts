@@ -19,6 +19,7 @@
 import { Page, expect } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { loginHard, goTo, pickSelect, setMarkdown, fillCommitted } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 export { loginHard, goTo };
 export const BASE = process.env.TB_BASE ?? 'http://localhost:5450';
@@ -27,7 +28,7 @@ export const SHOTS = 'tests/.artifacts/verify/w1';
 /** Read-only psql. Returns trimmed non-empty rows, columns joined by `|`. */
 export function sql(query: string): string[] {
   const out = execSync(
-    `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
+    `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
     { encoding: 'utf8' },
   );
   return out.split('\n').map((r) => r.trim()).filter((r) => r.length > 0);

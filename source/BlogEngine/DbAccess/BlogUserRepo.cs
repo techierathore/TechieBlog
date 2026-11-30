@@ -71,7 +71,7 @@ public class BlogUserRepo : GenericRepository<AppUser>, IBlogUserRepo
     private const string UpdateSql = @"
             SELECT UpdateBlogUser(@pUserId, @pFirstName, @pLastName, @pEmailId, @pLoginPass,
               @pUserRole, @pProfileImagePath, @pProfileDescription, @pTwitterUrl,
-              @pLinkedInUrl, @pGitHubUrl, @pPodDescription, @pSpeakDescription)";
+              @pLinkedInUrl, @pGitHubUrl, @pPodDescription, @pSpeakDescription, @pBookingUrl)";
 
     private const string SelectLoginUserSql = "SELECT * FROM GetLoginUser(@pLoginMail, @pLoginPassword)";
 
@@ -879,7 +879,8 @@ public class BlogUserRepo : GenericRepository<AppUser>, IBlogUserRepo
             pLinkedInUrl = blogUser.LinkedInUrl ?? string.Empty,
             pGitHubUrl = blogUser.GitHubUrl ?? string.Empty,
             pPodDescription = blogUser.PodDescription ?? string.Empty,
-            pSpeakDescription = blogUser.SpeakDescription ?? string.Empty
+            pSpeakDescription = blogUser.SpeakDescription ?? string.Empty,
+            pBookingUrl = blogUser.BookingUrl ?? string.Empty
         };
     }
 

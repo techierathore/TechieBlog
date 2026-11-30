@@ -3,8 +3,12 @@
 # Truth is read at run time so a sibling agent's concurrent write cannot stale an assertion.
 set -euo pipefail
 cd /mnt/c/1MyCode/TechieBlog
+# Owner rule 2026-11-30: only this run's throwaway tbtest_ database (TB_SMOKE_DB), and only when the
+# site at TB_BASE reads it.
+export TF_BASE="${TB_BASE:?TB_BASE must name the site booted on the throwaway database}"
+source tests/verify/seed/_testdb.sh
 
-q() { docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -c "$1" | tr -d '\r' | head -1; }
+q() { test_psql "$1" | tr -d '\r' | head -1; }
 
 export TB_POSTS=$(q "SELECT COUNT(*) FROM blogpost WHERE IsDeleted = FALSE OR IsDeleted IS NULL")
 export TB_PUBLISHED=$(q "SELECT COUNT(*) FROM blogpost WHERE published=true AND (IsDeleted=FALSE OR IsDeleted IS NULL)")
@@ -20,7 +24,7 @@ export TB_USERS=$(q "SELECT COUNT(*) FROM bloguser")
 export TB_SUBSCRIBERS=$(q "SELECT COUNT(*) FROM subscriber")
 export TB_POSTVIEWS=$(q "SELECT COUNT(*) FROM postviews")
 
-s() { docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -c "SELECT SettingValue FROM SiteSetting WHERE SettingKey='$1'" | tr -d '\r' | head -1; }
+s() { test_psql "SELECT SettingValue FROM SiteSetting WHERE SettingKey='$1'" | tr -d '\r' | head -1; }
 export TB_SITE_TITLE=$(s General.SiteTitle)
 export TB_SITE_TAGLINE=$(s General.SiteTagline)
 export TB_ADMIN_EMAIL=$(s General.AdminEmail)

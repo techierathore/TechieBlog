@@ -278,6 +278,22 @@
     border-color: var(--primary);
 }
 
+/* REQ-UI-077 — the "Book a call" link carries words, so it is a pill, not a 42px icon circle
+   (mockups/10-resume.html: .btn.btn-outline.btn-sm beside the icons, fully rounded). */
+.resume-social a[data-testid="social-booking"] {
+    width: auto;
+    min-width: 0;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px;
+    gap: 6px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
 /* The lift is decoration, not information — respect a reduced-motion request. */
 @media (prefers-reduced-motion: reduce) {
     .resume-social a {

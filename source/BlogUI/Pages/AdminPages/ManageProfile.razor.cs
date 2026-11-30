@@ -134,6 +134,7 @@ public partial class ManageProfile : ComponentBase
                         ProfileDescription = CurrentUser.ProfileDescription ?? string.Empty,
                         ProfileImagePath = CurrentUser.ProfileImagePath,
                         LinkedInUrl = CurrentUser.LinkedInUrl ?? string.Empty,
+                        BookingUrl = CurrentUser.BookingUrl ?? string.Empty,
                         GitHubUrl = CurrentUser.GitHubUrl ?? string.Empty,
                         TwitterUrl = CurrentUser.TwitterUrl ?? string.Empty,
                         InstagramUrl = CurrentUser.InstagramUrl ?? string.Empty,
@@ -250,6 +251,7 @@ public partial class ManageProfile : ComponentBase
             CurrentUser.ProfileDescription = ProfileModel.ProfileDescription?.Trim() ?? string.Empty;
             CurrentUser.TwitterUrl = ProfileModel.TwitterUrl?.Trim() ?? string.Empty;
             CurrentUser.LinkedInUrl = ProfileModel.LinkedInUrl?.Trim() ?? string.Empty;
+            CurrentUser.BookingUrl = ProfileModel.BookingUrl?.Trim() ?? string.Empty;
             CurrentUser.GitHubUrl = ProfileModel.GitHubUrl?.Trim() ?? string.Empty;
 
             // Update the basic fields via Update method
@@ -319,6 +321,9 @@ public partial class ManageProfile : ComponentBase
 
         [StringLength(200, ErrorMessage = "LinkedIn URL cannot exceed 200 characters")]
         public string LinkedInUrl { get; set; } = string.Empty;
+
+        [StringLength(255, ErrorMessage = "Booking link cannot exceed 255 characters")]
+        public string BookingUrl { get; set; } = string.Empty;
 
         [StringLength(200, ErrorMessage = "GitHub URL cannot exceed 200 characters")]
         public string GitHubUrl { get; set; } = string.Empty;

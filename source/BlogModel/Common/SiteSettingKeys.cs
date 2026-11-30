@@ -71,6 +71,9 @@ public static class SiteSettingKeys
     /// <summary>Public LinkedIn profile URL.</summary>
     public const string LinkedInUrl = "Social.LinkedInUrl";
 
+    /// <summary>Site-wide appointment-booking link (fallback for the owner's profile link).</summary>
+    public const string BookingUrl = "Social.BookingUrl";
+
     /// <summary>Public GitHub profile URL.</summary>
     public const string GitHubUrl = "Social.GitHubUrl";
 

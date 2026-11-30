@@ -24,6 +24,8 @@ public class CardContentPaddingTests
 {
     private static readonly Regex CardContentTag = new(@"<CardContent\b([^>]*)>", RegexOptions.Compiled);
 
+    private static readonly Regex CardBodyTag = new(@"<Card(?:Content|Footer)\b([^>]*)>", RegexOptions.Compiled);
+
     private static readonly Regex ClassAttribute = new(@"Class=""([^""]*)""", RegexOptions.Compiled);
 
     private static readonly Regex AllSidesPadding = new(@"^p-\d+$", RegexOptions.Compiled);
@@ -93,6 +95,86 @@ public class CardContentPaddingTests
             var cardStart = Math.Max(before.LastIndexOf("<Card ", StringComparison.Ordinal),
                                      before.LastIndexOf("<Card>", StringComparison.Ordinal));
             if (cardStart >= 0 && before[cardStart..].Contains("<CardHeader", StringComparison.Ordinal))
+                continue;
+
+            var classes = ClassAttribute.Match(match.Groups[1].Value);
+            if (!classes.Success)
+                continue;
+
+            var tokens = classes.Groups[1].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (tokens.Any(t => AllSidesPadding.IsMatch(t)) && !tokens.Any(t => TopPadding.IsMatch(t)))
+                lines.Add(before.Count(c => c == '\n') + 1);
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// Every CardContent or CardFooter under a CardHeader that names its own padding also names its top padding (REQ-UI-078).
+    /// </summary>
+    /// <remarks>
+    /// Scenario: TrBlazeUI 2.2.8's class merger lets a caller's <c>p-4</c> replace the library's <c>p-6 pt-0</c>,
+    /// so a body under a header that names <c>p-4</c> gains 16px of top space the mockup does not draw.
+    /// The body must say <c>pt-0</c> (the header already spaces it) or <c>pt-N</c>.
+    /// </remarks>
+    [Fact(DisplayName = "REQ-UI-078 a CardContent under a CardHeader with its own padding names its top padding")]
+    public void HeaderedCardBodyNamesTopPadding()
+    {
+        var root = RepositoryLocator.FindRoot();
+        Assert.SkipWhen(root == null, "repository root not found next to the test assembly");
+
+        var offenders = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(root!, "source"), "*.razor", SearchOption.AllDirectories))
+        {
+            if (IsBuildOutput(file))
+                continue;
+
+            foreach (var line in FindHeaderedOffendingLines(File.ReadAllText(file)))
+                offenders.Add($"{Path.GetRelativePath(root!, file)}:{line}");
+        }
+
+        Assert.True(offenders.Count == 0,
+            "These card bodies gain top space on 2.2.8 (add pt-0 or pt-N beside p-N):" + Environment.NewLine
+            + string.Join(Environment.NewLine, offenders));
+    }
+
+    /// <summary>
+    /// The headered scan finds a synthetic violation and passes the correct shapes, so a zero is evidence.
+    /// </summary>
+    /// <remarks>
+    /// Scenario: a body with <c>p-4</c> under a header is reported; with <c>p-4 pt-0</c>, with no padding class,
+    /// and with no header above it, it is not.
+    /// </remarks>
+    [Fact(DisplayName = "REQ-UI-078 the headered padding scan matches a synthetic violation")]
+    public void HeaderedPaddingScanMatchesPositiveControl()
+    {
+        const string Bad = "<Card>\n    <CardHeader>t</CardHeader>\n    <CardContent Class=\"flex p-4\">x</CardContent>\n</Card>";
+        const string BadFooter = "<Card>\n    <CardHeader>t</CardHeader>\n    <CardFooter Class=\"p-4\">x</CardFooter>\n</Card>";
+        const string Good = "<Card>\n    <CardHeader>t</CardHeader>\n    <CardContent Class=\"flex p-4 pt-0\">x</CardContent>\n</Card>";
+        const string NoClass = "<Card>\n    <CardHeader>t</CardHeader>\n    <CardContent>x</CardContent>\n</Card>";
+        const string NoHeader = "<Card>\n    <CardContent Class=\"p-4\">x</CardContent>\n</Card>";
+
+        Assert.Equal(new[] { 3 }, FindHeaderedOffendingLines(Bad));
+        Assert.Equal(new[] { 3 }, FindHeaderedOffendingLines(BadFooter));
+        Assert.Empty(FindHeaderedOffendingLines(Good));
+        Assert.Empty(FindHeaderedOffendingLines(NoClass));
+        Assert.Empty(FindHeaderedOffendingLines(NoHeader));
+    }
+
+    /// <summary>
+    /// Finds the line numbers of CardContent/CardFooter tags under a CardHeader that set p-N without a pt-… class.
+    /// </summary>
+    /// <param name="text">The razor file's text.</param>
+    /// <returns>The 1-based line numbers of the offending tags.</returns>
+    private static List<int> FindHeaderedOffendingLines(string text)
+    {
+        var lines = new List<int>();
+        foreach (Match match in CardBodyTag.Matches(text))
+        {
+            var before = text[..match.Index];
+            var cardStart = Math.Max(before.LastIndexOf("<Card ", StringComparison.Ordinal),
+                                     before.LastIndexOf("<Card>", StringComparison.Ordinal));
+            if (cardStart < 0 || !before[cardStart..].Contains("<CardHeader", StringComparison.Ordinal))
                 continue;
 
             var classes = ClassAttribute.Match(match.Groups[1].Value);

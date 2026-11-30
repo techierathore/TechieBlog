@@ -142,6 +142,19 @@
                     <LucideIcon Name="instagram" Size="20" />
                 </Button>
             }
+
+            @if (!string.IsNullOrWhiteSpace(BookingUrl))
+            {
+                <Button Href="@BookingUrl"
+                        Target="_blank"
+                        rel="noopener noreferrer"
+                        Variant="ButtonVariant.Outline"
+                        Size="ButtonSize.Small"
+                        data-testid="social-booking">
+                    <LucideIcon Name="calendar" Size="16" />
+                    Book a call
+                </Button>
+            }
         </div>
     }
 </section>
@@ -154,10 +167,21 @@
     public AppUser User { get; set; }
 
     /// <summary>
+    /// The resolved booking link (owner profile value, else Site Settings value); null or blank hides the button.
+    /// </summary>
+    [Parameter]
+    public string? BookingUrl { get; set; }
+
+    /// <summary>
     /// Indicates whether the user has at least one social profile URL configured.
     /// </summary>
     private bool HasSocialLinks()
     {
+        if (!string.IsNullOrWhiteSpace(BookingUrl))
+        {
+            return true;
+        }
+
         if (User is null)
         {
             return false;

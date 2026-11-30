@@ -13,10 +13,11 @@
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import { execFileSync } from 'child_process';
+import { testDbName } from './_testdb';
 
 /** The same read-only psql call the seed driver uses (psql lives inside the WinPostgre container). */
 function psqlRead(sql: string): string {
-  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql], { encoding: 'utf8' }).trim();
+  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql], { encoding: 'utf8' }).trim();
 }
 
 const BASE = (process.env.TB_BASE ?? process.env.BASE_URL ?? 'http://localhost:5450').replace(/\/$/, '');

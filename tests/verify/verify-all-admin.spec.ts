@@ -22,6 +22,7 @@ import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import { execSync } from 'child_process';
 import { renderCheck, visualCheck, ControlResult } from './_gates';
+import { testDbName } from './_testdb';
 
 const BASE = process.env.TB_BASE ?? 'http://172.18.144.1:5450';
 const OUT = 'tests/.artifacts/verify-admin';
@@ -35,13 +36,13 @@ const ADMIN = { email: 'Ravi@techieblog.com', password: process.env.TB_PW_ADMIN 
 const oneLine = (sql: string) => sql.replace(/\s+/g, ' ').trim();
 
 function psql(sql: string): string {
-  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -c ${JSON.stringify(oneLine(sql))}`;
+  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -c ${JSON.stringify(oneLine(sql))}`;
   return execSync(cmd, { encoding: 'utf8' }).split('\n')[0].trim();
 }
 const psqlInt = (sql: string) => Number(psql(sql));
 
 function psqlRows(sql: string): string[][] {
-  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F '\t' -c ${JSON.stringify(oneLine(sql))}`;
+  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F '\t' -c ${JSON.stringify(oneLine(sql))}`;
   return execSync(cmd, { encoding: 'utf8' })
     .split('\n')
     .map((l) => l.trim())

@@ -16,6 +16,7 @@ import { test, expect, Page, Browser, BrowserContext } from '@playwright/test';
 import { login, nav, renderCheck, visualCheck, ControlResult, VisualResult } from './_gates';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
+import { testDbName } from './_testdb';
 
 const OUT = 'tests/.artifacts/verify-authoring';
 const SHOTS = `${OUT}/shots`;
@@ -32,7 +33,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 /** Ground truth straight out of the shared PostgreSQL container. SELECT only. */
 function psql(sql: string): string[][] {
   const raw = execSync(
-    `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -A -t -F'|' -c ${JSON.stringify(sql.replace(/\s+/g, ' ').trim())}`,
+    `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -A -t -F'|' -c ${JSON.stringify(sql.replace(/\s+/g, ' ').trim())}`,
     { encoding: 'utf8' },
   );
   return raw

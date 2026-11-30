@@ -7,6 +7,7 @@
 import { expect, Page, Browser } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { loginHard, goTo, pickSelect, setMarkdown, fillCommitted } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 export { loginHard, goTo, pickSelect, setMarkdown, fillCommitted };
 export const BASE = process.env.TB_BASE ?? 'http://localhost:5450';
@@ -14,7 +15,7 @@ export const SHOTS = 'tests/.artifacts/verify/w3';
 
 /** Read-only SQL; returns the trimmed scalar / first row. Single quotes in values must be doubled by the caller. */
 export function psql(sql: string): string {
-  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql], { encoding: 'utf8' }).trim();
+  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql], { encoding: 'utf8' }).trim();
 }
 
 export function psqlRows(sql: string): string[][] {

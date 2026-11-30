@@ -62,7 +62,7 @@ else
             <Button Href="/resume#contact" Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" data-testid="nav-contact">Contact</Button>
         </nav>
 
-        <ResumeHero User="@siteOwner" />
+        <ResumeHero User="@siteOwner" BookingUrl="@bookingUrl" />
 
         <Separator />
 
@@ -74,6 +74,6 @@ else
 
         <ResumeAwards UserId="@siteOwner.UserId" />
 
-        <ResumeContact User="@siteOwner" />
+        <ResumeContact User="@siteOwner" BookingUrl="@bookingUrl" />
     </div>
 }

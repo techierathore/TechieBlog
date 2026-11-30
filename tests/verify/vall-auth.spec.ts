@@ -14,6 +14,7 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import { BASE, USERS, nav, renderCheck, visualCheck, RoleKey, ControlResult } from './_gates';
 import { pickSelect } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 const SHOTS = '.verify/shots/auth';
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -28,7 +29,7 @@ test.beforeEach(({}, testInfo) => testInfo.setTimeout(300000));
 function db(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql],
+    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql],
     { encoding: 'utf8' },
   ).trim();
 }

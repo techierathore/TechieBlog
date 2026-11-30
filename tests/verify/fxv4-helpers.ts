@@ -11,6 +11,7 @@ import { execFileSync } from 'child_process';
 import { Browser, BrowserContext, Page, expect } from '@playwright/test';
 import { login, nav, BASE } from './_gates';
 import { gotoPublic, solveCaptcha } from './_engage-helpers';
+import { testDbName } from './_testdb';
 
 export { BASE, nav, login, gotoPublic, solveCaptcha };
 
@@ -21,7 +22,7 @@ export const PFX = 'fxv4';
 export function psql(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql],
+    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql],
     { encoding: 'utf8' },
   ).trim();
 }

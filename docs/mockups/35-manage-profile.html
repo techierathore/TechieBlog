@@ -8,7 +8,7 @@
                          "My Profile" → this page, "Log Out"). The sidebar has NO identity footer.
     User selector      → TbCombobox (ADMIN ONLY — Authors see only their own profile; hidden for Author role)
     Basic info card    → TbCard + TbAvatar(md) + TbButton "Change photo" (ImagePicker → media library) + TbInput/TbTextarea
-    Social links card  → TbCard + TbInput ×4 (LinkedIn / GitHub / X / Instagram)
+    Social links card  → TbCard + TbInput ×5 (LinkedIn / GitHub / X / Instagram / Booking link — BRD-118)
     Resume settings    → TbCard + TbInput(username, mono) + TbSwitch(ResumeEnabled) + TbFileUpload (CV replace)
                          + TbButton(outline) jump-offs to Experience / Skills / Awards
   States: dirty form → sticky Save bar; username taken → destructive hint + Save disabled;
@@ -187,8 +187,9 @@
         <div class="card-content" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
           <div class="field"><label class="label">LinkedIn</label><input class="input mono" value="https://linkedin.com/in/ravirathore"></div>
           <div class="field"><label class="label">GitHub</label><input class="input mono" value="https://github.com/ravirathore"></div>
-          <div class="field" style="margin-bottom:0"><label class="label">X / Twitter</label><input class="input mono" value="https://x.com/ravirathore"></div>
-          <div class="field" style="margin-bottom:0"><label class="label">Instagram</label><input class="input mono" value=""></div>
+          <div class="field"><label class="label">X / Twitter</label><input class="input mono" value="https://x.com/ravirathore"></div>
+          <div class="field"><label class="label">Instagram</label><input class="input mono" value=""></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Booking link</label><input class="input mono" data-testid="booking-input" value="https://cal.com/ravirathore" placeholder="https://cal.com/yourname"></div>
         </div>
       </div>
 

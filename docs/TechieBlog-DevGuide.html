@@ -106,7 +106,7 @@ h2:hover .anchor-link,h3:hover .anchor-link,h4:hover .anchor-link{opacity:1}
 <div class="layout no-toc">
   <main>
     <h1>TechieBlog — Developer Guide</h1>
-    <div class="subtitle">Rendered 2026-11-05 &middot; source <code>TechieBlog-DevGuide.md</code></div>
+    <div class="subtitle">Rendered 2026-11-30 &middot; source <code>TechieBlog-DevGuide.md</code></div>
 
     <div class="toc-inline">
       <div>Contents</div>
@@ -163,6 +163,7 @@ h2:hover .anchor-link,h3:hover .anchor-link,h4:hover .anchor-link{opacity:1}
         <li class="h3"><a href="#sign-in">Sign-in</a></li>
         <li class="h3"><a href="#scheduled-publishing">Scheduled publishing</a></li>
         <li class="h3"><a href="#configuration-logging-errors">Configuration, logging, errors</a></li>
+        <li class="h3"><a href="#booking-link-added-2026-11-30-req-fn-064-req-ui-076-req-ui-077">Booking link (added 2026-11-30, REQ-FN-064, REQ-UI-076, REQ-UI-077)</a></li>
         <li><a href="#known-issues">Known issues</a></li>
       </ol>
     </div>
@@ -1017,6 +1018,17 @@ h2:hover .anchor-link,h3:hover .anchor-link,h4:hover .anchor-link{opacity:1}
 <li>DI registration of main services: <code>source/BlogEngine/BlogSvcInitializer.cs:94-205</code> (repos transient with <code>dbConnectionString</code>; <code>AuthSvc</code> <code>:139</code>, <code>BlogSvc</code> <code>:143</code>, <code>UserStatsSvc</code> <code>:180</code>, <code>ICacheService</code> singleton <code>:112</code>, <code>IBlogImageService</code> scoped <code>:186</code>). Called from <code>source/TechieBlog/Program.cs:295</code>. Host-only registrations: <code>source/TechieBlog/Program.cs:301</code> (cache decorator), <code>:346</code> (output cache), <code>:522</code> (<code>IAuthService</code>), <code>:534</code> (<code>ISiteCacheNotifier</code>).
 </li>
 </ul>
+<h3 id="booking-link-added-2026-11-30-req-fn-064-req-ui-076-req-ui-077">Booking link (added 2026-11-30, REQ-FN-064, REQ-UI-076, REQ-UI-077)<a class="anchor-link" href="#booking-link-added-2026-11-30-req-fn-064-req-ui-076-req-ui-077">#</a></h3>
+<p><strong>Call chain (save):</strong> Manage profile <code>ManageProfile.razor.cs:254</code> → <code>AuthSvc.UpdateProfileAsync</code> (<code>AuthSvc.cs:1121</code>) → <code>BlogUserRepo</code> → <code>UpdateBlogUser(…, pBookingUrl)</code> (<code>034-BookingLink.sql</code>); Site Settings → <code>SiteSettingsMapper</code> (<code>:287</code>, key <code>Social.BookingUrl</code>).</p>
+<p><strong>Call chain (show):</strong> Home <code>Home.razor.cs:126</code>, Résumé <code>ResumePage.razor.cs:61</code>, About <code>About.razor:142</code> → <code>BookingLink.Resolve</code> (<code>source/BlogModel/Common/BookingLink.cs:28</code>) → <code>ResumeHero</code> (<code>social-booking</code>), <code>ResumeContact</code> (<code>contact-booking</code>), About (<code>about-booking</code>).</p>
+<table>
+<thead><tr><th>File and line</th><th>Function</th><th>Watch</th><th>Expected value</th></tr></thead>
+<tbody>
+<tr><td><code>source/BlogModel/Common/BookingLink.cs:28</code></td><td><code>Resolve</code></td><td>return</td><td>the profile value trimmed; the Settings value when that is blank; null when both are blank</td></tr>
+<tr><td><code>source/BlogEngine/Common/SiteSettingsMapper.cs:171</code></td><td>read</td><td><code>settings.BookingUrl</code></td><td>the <code>Social.BookingUrl</code> row, blank by default</td></tr>
+<tr><td><code>source/BlogUI/Pages/AdminPages/ManageProfile.razor.cs:137</code></td><td>load</td><td><code>ProfileModel.BookingUrl</code></td><td>the stored column, never null</td></tr>
+</tbody>
+</table>
 <h2 id="known-issues">Known issues<a class="anchor-link" href="#known-issues">#</a></h2>
 <p>Found while mapping on 2026-11-02. "By reading" means read in the code, not reproduced; each needs <code>*triage-issues</code> before a fix.</p>
 <ul>

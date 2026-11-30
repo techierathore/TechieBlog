@@ -12,7 +12,9 @@
 # build phase's test-database seed of 2026-11-21 (one confirmed and one unconfirmed rating on the
 # post "fxv0-markdown-showcase-3"), recorded on REQ-UI-067 in docs/TechieBlog-Checklist.md.
 set -euo pipefail
-BASE="${TF_BASE:-http://localhost:5399}"
+# Owner rule 2026-11-30: refuse unless TB_SMOKE_DB is a throwaway tbtest_ database the site reads.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_testdb.sh"
+BASE="${TF_BASE:?TF_BASE must name the site booted on the throwaway database}"
 mapfile -t POSTS < <(curl -fsS "$BASE/" | grep -oE 'href="/post/[^"]+"' | sed -E 's/^href="//; s/"$//' | sort -u | head -2)
 [ "${#POSTS[@]}" -gt 0 ] || { echo "seed 34: no published post is linked from the home page" >&2; exit 1; }
 for post in "${POSTS[@]}"; do

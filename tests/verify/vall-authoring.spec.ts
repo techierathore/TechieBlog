@@ -14,6 +14,7 @@ import { test, expect, Browser, Page } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { visualCheck, renderCheck, BASE } from './_gates';
 import { loginHard, goTo, pickSelect, setMarkdown, fillCommitted, rowPairs, texts, SHOTS, MARK } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 // NOT serial: the tests are order-dependent (REQ-UI-017 must measure untouched seed data, and
 // REQ-UI-016 creates the row the later CRUD tests edit), and Playwright already runs a file's
@@ -24,7 +25,7 @@ test.describe.configure({ mode: 'default' });
 /** Runs read-only SQL inside the shared WinPostgre container and returns tab-free rows. */
 function sql(query: string): string[] {
   const out = execSync(
-    `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
+    `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
     { encoding: 'utf8' },
   );
   return out.split('\n').map((r) => r.trim()).filter((r) => r.length > 0);

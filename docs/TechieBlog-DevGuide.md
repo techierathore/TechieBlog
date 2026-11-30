@@ -992,6 +992,18 @@ Note: the brief names an "admin user selector" for this screen. `ManageProfile.r
 - Content cache: `source/BlogEngine/Services/MemoryCacheService.cs:96` default lifetime 10 minutes (absolute, `:168`), tag-invalidated in-process only. Public reads tagged `CacheTags.Content` in `source/BlogEngine/Services/BlogSvc.cs:44-47`. Output cache `PublicListing` expires 5 minutes (`source/TechieBlog/Program.cs:373`). The website's cross-process notifier is a no-op (`source/TechieBlog/Program.cs:534`). Net effect: a row written directly in psql stays hidden from cached listings until the 10-minute entry expires or the host restarts. [Likely]
 - DI registration of main services: `source/BlogEngine/BlogSvcInitializer.cs:94-205` (repos transient with `dbConnectionString`; `AuthSvc` `:139`, `BlogSvc` `:143`, `UserStatsSvc` `:180`, `ICacheService` singleton `:112`, `IBlogImageService` scoped `:186`). Called from `source/TechieBlog/Program.cs:295`. Host-only registrations: `source/TechieBlog/Program.cs:301` (cache decorator), `:346` (output cache), `:522` (`IAuthService`), `:534` (`ISiteCacheNotifier`).
 
+### Booking link (added 2026-11-30, REQ-FN-064, REQ-UI-076, REQ-UI-077)
+
+**Call chain (save):** Manage profile `ManageProfile.razor.cs:254` → `AuthSvc.UpdateProfileAsync` (`AuthSvc.cs:1121`) → `BlogUserRepo` → `UpdateBlogUser(…, pBookingUrl)` (`034-BookingLink.sql`); Site Settings → `SiteSettingsMapper` (`:287`, key `Social.BookingUrl`).
+
+**Call chain (show):** Home `Home.razor.cs:126`, Résumé `ResumePage.razor.cs:61`, About `About.razor:142` → `BookingLink.Resolve` (`source/BlogModel/Common/BookingLink.cs:28`) → `ResumeHero` (`social-booking`), `ResumeContact` (`contact-booking`), About (`about-booking`).
+
+| File and line | Function | Watch | Expected value |
+|---|---|---|---|
+| `source/BlogModel/Common/BookingLink.cs:28` | `Resolve` | return | the profile value trimmed; the Settings value when that is blank; null when both are blank |
+| `source/BlogEngine/Common/SiteSettingsMapper.cs:171` | read | `settings.BookingUrl` | the `Social.BookingUrl` row, blank by default |
+| `source/BlogUI/Pages/AdminPages/ManageProfile.razor.cs:137` | load | `ProfileModel.BookingUrl` | the stored column, never null |
+
 ## Known issues
 
 Found while mapping on 2026-11-02. "By reading" means read in the code, not reproduced; each needs `*triage-issues` before a fix.

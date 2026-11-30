@@ -23,6 +23,10 @@
             <CardTitle Class="text-2xl">Contact</CardTitle>
             <CardDescription>LinkedIn is the best way to reach me — I read every message.</CardDescription>
         </CardHeader>
+        @* [REQ-UI-077] The body is drawn only when it has something in it: with the booking link as the
+           only contact detail an empty body left a blank band above the footer. *@
+        @if (!string.IsNullOrWhiteSpace(User?.LinkedInUrl) || !string.IsNullOrWhiteSpace(User?.Location))
+        {
         <CardContent>
             <div class="resume-stack" data-testid="contact-grid">
 
@@ -64,7 +68,9 @@
                 }
             </div>
         </CardContent>
-        <CardFooter>
+        }
+        @* [REQ-UI-077] gap-2 + flex-wrap: "Connect on LinkedIn" and "Book a call" sit side by side, never touching. *@
+        <CardFooter Class="flex-wrap gap-2">
             @if (!string.IsNullOrWhiteSpace(User?.LinkedInUrl))
             {
                 <Button Href="@User.LinkedInUrl"
@@ -73,6 +79,20 @@
                         data-testid="connect-linkedin">
                     <LucideIcon Name="linkedin" Size="16" />
                     Connect on LinkedIn
+                </Button>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(BookingUrl))
+            {
+                <Button Href="@BookingUrl"
+                        Target="_blank"
+                        rel="noopener noreferrer"
+                        Variant="ButtonVariant.Outline"
+                        Size="ButtonSize.Small"
+                        Class="rounded-full"
+                        data-testid="contact-booking">
+                    <LucideIcon Name="calendar" Size="16" />
+                    Book a call
                 </Button>
             }
         </CardFooter>
@@ -87,6 +107,12 @@
     public AppUser? User { get; set; }
 
     /// <summary>
+    /// The resolved booking link (owner profile value, else Site Settings value); null or blank hides the button.
+    /// </summary>
+    [Parameter]
+    public string? BookingUrl { get; set; }
+
+    /// <summary>
     /// Indicates whether at least one contact detail is available to display.
     /// Sections with no data are hidden entirely on the public resume page.
     /// </summary>
@@ -99,6 +125,11 @@
     /// <returns>True when there is something publicly displayable.</returns>
     private bool HasContactDetails()
     {
+        if (!string.IsNullOrWhiteSpace(BookingUrl))
+        {
+            return true;
+        }
+
         if (User is null)
         {
             return false;

@@ -1055,6 +1055,7 @@ public class AuthSvc
     /// <param name="twitterUrl">Twitter profile URL.</param>
     /// <param name="linkedInUrl">LinkedIn profile URL.</param>
     /// <param name="gitHubUrl">GitHub profile URL.</param>
+    /// <param name="bookingUrl">Appointment-booking link (REQ-FN-064); blank clears it.</param>
     /// <param name="cancellationToken">Cancels the load and the save.</param>
     /// <returns>Success, or a failure describing the problem.</returns>
     public async Task<Result<bool>> UpdateProfileAsync(
@@ -1065,6 +1066,7 @@ public class AuthSvc
         string twitterUrl,
         string linkedInUrl,
         string gitHubUrl,
+        string bookingUrl = "",
         CancellationToken cancellationToken = default)
     {
         try
@@ -1076,7 +1078,7 @@ public class AuthSvc
             if (user == null)
                 return Result<bool>.Failure("User not found");
 
-            ApplyProfileFields(user, firstName, lastName, profileDescription, twitterUrl, linkedInUrl, gitHubUrl);
+            ApplyProfileFields(user, firstName, lastName, profileDescription, twitterUrl, linkedInUrl, gitHubUrl, bookingUrl);
             await userRepo.UpdateAsync(user, cancellationToken).ConfigureAwait(false);
 
             appLogger.LogInformation("Profile updated for user {UserId}", userId);
@@ -1099,6 +1101,7 @@ public class AuthSvc
     /// <param name="twitterUrl">Twitter profile URL.</param>
     /// <param name="linkedInUrl">LinkedIn profile URL.</param>
     /// <param name="gitHubUrl">GitHub profile URL.</param>
+    /// <param name="bookingUrl">Appointment-booking link.</param>
     private static void ApplyProfileFields(
         AppUser user,
         string firstName,
@@ -1106,7 +1109,8 @@ public class AuthSvc
         string profileDescription,
         string twitterUrl,
         string linkedInUrl,
-        string gitHubUrl)
+        string gitHubUrl,
+        string bookingUrl)
     {
         user.FirstName = firstName.Trim();
         user.LastName = lastName.Trim();
@@ -1114,6 +1118,7 @@ public class AuthSvc
         user.TwitterUrl = twitterUrl?.Trim() ?? string.Empty;
         user.LinkedInUrl = linkedInUrl?.Trim() ?? string.Empty;
         user.GitHubUrl = gitHubUrl?.Trim() ?? string.Empty;
+        user.BookingUrl = bookingUrl?.Trim() ?? string.Empty;
         user.UpdatedOn = DateTime.UtcNow;
     }
 

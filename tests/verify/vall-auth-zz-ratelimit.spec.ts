@@ -17,11 +17,12 @@ import { test, expect, request, Page } from '@playwright/test';
 import { execFileSync } from 'child_process';
 import { BASE } from './_gates';
 import { loginHard, goTo, fillCommitted, pickSelect } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 function db(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql],
+    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql],
     { encoding: 'utf8' },
   ).trim();
 }

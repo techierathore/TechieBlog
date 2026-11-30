@@ -56,7 +56,7 @@ else
     <div class="flex flex-col gap-8" data-testid="home-page">
 
         @* Hero — photo, "Hi, I'm {name}", title, tagline, CTAs and social links. *@
-        <ResumeHero User="@siteOwner" />
+        <ResumeHero User="@siteOwner" BookingUrl="@bookingUrl" />
 
         @* Headline statistics from the owner's UserStats rows. *@
         <HomeStats Stats="@ownerStats" />
@@ -106,6 +106,6 @@ else
         <HomeLatestArticles Posts="@latestPosts" IsLoading="false" />
 
         @* Contact block — location plus the LinkedIn call to action (no email, no phone). *@
-        <ResumeContact User="@siteOwner" />
+        <ResumeContact User="@siteOwner" BookingUrl="@bookingUrl" />
     </div>
 }

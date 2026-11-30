@@ -11,6 +11,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { execSync } from 'child_process';
 import { loginHard, goTo, fillCommitted, pickSelect } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 const BASE = process.env.TB_BASE ?? 'http://localhost:5402';
 const SHOTS = 'tests/.artifacts/build-phase-20261027/b';
@@ -21,7 +22,7 @@ const PW_FINAL = 'Fxb#Final2026';
 
 function sql(query: string): string[] {
   const out = execSync(
-    `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
+    `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`,
     { encoding: 'utf8' },
   );
   return out.split('\n').map((r) => r.trim()).filter((r) => r.length > 0);
@@ -229,7 +230,7 @@ test.skip('superseded by w2-accounts (psql writes): REQ-FN-029 username must be 
   // Only one account can hold the site-owner flag: the database refuses a second.
   let refused = false;
   try {
-    execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -v ON_ERROR_STOP=1 -c "UPDATE bloguser SET issiteowner = TRUE WHERE userid = ${userId}"`, { stdio: 'pipe' });
+    execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -v ON_ERROR_STOP=1 -c "UPDATE bloguser SET issiteowner = TRUE WHERE userid = ${userId}"`, { stdio: 'pipe' });
   } catch (e) {
     refused = /IdxSingleSiteOwner|unique/i.test(String((e as { stderr?: Buffer }).stderr ?? e));
   }

@@ -16,6 +16,7 @@ import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import { execSync } from 'child_process';
 import { BASE, USERS, nav, renderCheck, visualCheck, ControlResult } from './_gates';
+import { testDbName } from './_testdb';
 
 // NOT test-results/ — Playwright wipes that directory at the start of every run and seven sibling
 // verifier agents run concurrently, so evidence stored there is erased by whoever starts next.
@@ -28,7 +29,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 /** Runs one scalar query against the shared WinPostgre container and returns the first value. */
 function psql(sql: string): string {
-  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -c ${JSON.stringify(sql)}`;
+  const cmd = `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -c ${JSON.stringify(sql)}`;
   return execSync(cmd, { encoding: 'utf8' }).split('\n')[0].trim();
 }
 

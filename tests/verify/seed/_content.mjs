@@ -7,14 +7,16 @@
 // Everything is done THROUGH THE APP: sign in as the admin with Playwright and fill the admin forms and
 // the public forms. The only database access is a psql READ of the double-opt-in token (the app mails
 // that link; in Development no mail leaves the host, so the token is read from emailverificationtoken).
+// That read goes to this run's throwaway tbtest_ database only (TB_SMOKE_DB, ./_testdb.mjs); before
+// anything is created the site at TF_BASE must serve that database's marker post (owner rule 2026-11-30).
 // No psql writes. Idempotent: every piece checks what already exists and creates only what is missing.
 //
 // Everything created is prefixed "fxv0" and is plainly test content.
 
 import { chromium } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import { assertSiteOnThrowaway, testDbName, testPsql } from './_testdb.mjs';
 
-export const BASE = (process.env.TF_BASE || process.env.TB_BASE || 'http://localhost:5450').replace(/\/$/, '');
+export const BASE = (process.env.TF_BASE || process.env.TB_BASE || '').replace(/\/$/, '');
 const ADMIN = { email: process.env.TB_ADMIN_EMAIL || 'Ravi@techieblog.com', password: process.env.TB_ADMIN_PASSWORD || 'VerifyAdmin#2026' };
 const PREFIX = 'fxv0';
 const T0 = Date.now();
@@ -62,7 +64,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 
 // ------------------------------------------------------------------ low-level helpers
 export function psqlRead(sql) {
-  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql], { encoding: 'utf8' }).trim();
+  return testPsql(sql);
 }
 async function until(fn, ms = 40000, step = 700) {
   const t = Date.now();
@@ -621,6 +623,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const printRoute = rest.includes('--print-route');
   const pieces = rest.filter((x) => !x.startsWith('--'));
   try {
+    testDbName();
+    if (!BASE) throw new Error('REFUSING: TF_BASE is not set.');
+    await assertSiteOnThrowaway(BASE);
     if (cmd === 'seed') await seed(pieces, printRoute);
     else if (cmd === 'teardown') await teardown();
     else { console.error('usage: _content.mjs seed <piece...> | teardown'); process.exit(2); }

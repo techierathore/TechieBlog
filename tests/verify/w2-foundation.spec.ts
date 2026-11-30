@@ -13,11 +13,12 @@ import { test, expect } from '@playwright/test';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
+import { testDbName } from './_testdb';
 
 const BASE = process.env.TB_BASE ?? 'http://localhost:5450';
 
 function sql(query: string): string[] {
-  const out = execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -c "${query.replace(/"/g, '\\"')}"`, { encoding: 'utf8' });
+  const out = execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -c "${query.replace(/"/g, '\\"')}"`, { encoding: 'utf8' });
   return out.split('\n').map((r) => r.trim()).filter((r) => r.length > 0);
 }
 

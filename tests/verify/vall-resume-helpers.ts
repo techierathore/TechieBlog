@@ -7,6 +7,7 @@
 import { expect, Page } from '@playwright/test';
 import { execFileSync } from 'child_process';
 import { BASE, USERS, visualCheck, ControlResult, VisualResult } from './_gates';
+import { testDbName } from './_testdb';
 
 const SHOTS = '.verify/shots/resume';
 
@@ -14,7 +15,7 @@ const SHOTS = '.verify/shots/resume';
 export function psql(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql],
+    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql],
     { encoding: 'utf8' },
   ).trim();
 }
@@ -26,7 +27,7 @@ export function psql(sql: string): string {
 export function psqlExpectError(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'sh', '-c', `psql -U PgVectorAdmin -d TechieBlog -c "${sql}" 2>&1 || true`],
+    ['exec', 'WinPostgre', 'sh', '-c', `psql -U PgVectorAdmin -d ${testDbName()} -c "${sql}" 2>&1 || true`],
     { encoding: 'utf8' },
   ).trim();
 }

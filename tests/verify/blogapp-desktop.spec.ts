@@ -16,6 +16,7 @@ import {
   textOf, fillConnection, testConnection, configureLocal, assertLocalDatabase, signIn, signOutByClearing,
   pathOf, siteKeys, stopApp, selectOption, winPath, REPO, SERVER_UPLOADS, SERVER_UPLOADS_WIN, LOCAL_UPLOADS,
 } from './_blogapp';
+import { testDbName } from './_testdb';
 
 test.skip(!CDP_URL, 'CDP_URL is not set: boot BlogApp with tests/verify/blogapp-launch.ps1 and forward its CDP port (see _blogapp.ts)');
 test.describe.configure({ mode: 'serial' });
@@ -92,7 +93,7 @@ test('REQ-FN-047 BlogApp rejects an invalid connection, stores a valid one encry
   // Positive control: the search must be able to find something, or every "false" below proves nothing.
   const sample = fs.readFileSync(STORE_FILE).subarray(20, 28);
   expect(fs.readFileSync(STORE_FILE).includes(sample), 'search positive control').toBe(true);
-  for (const secret of [LOCAL_DB.pass, LOCAL_DB.user, LOCAL_DB.host, 'TechieBlog', k.jwt, k.enc]) {
+  for (const secret of [LOCAL_DB.pass, LOCAL_DB.user, LOCAL_DB.host, LOCAL_DB.db, k.jwt, k.enc]) {
     expect(storedContains(secret), `"${secret.slice(0, 4)}..." must not be readable in the stored file`).toBe(false);
   }
 
@@ -227,7 +228,7 @@ const PAGE_FAMILIES: { family: string; route: string; table?: string; where?: st
 ];
 
 function psql(sql: string): string {
-  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-At', '-c', sql]).toString().trim();
+  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-At', '-c', sql]).toString().trim();
 }
 
 test('REQ-UI-052 every admin page family opens in BlogApp and shows the live site database', async () => {

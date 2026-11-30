@@ -168,6 +168,7 @@ public static class SiteSettingsMapper
         settings.MetaKeywords = ReadText(values, SiteSettingKeys.MetaKeywords, settings.MetaKeywords);
         settings.TwitterUrl = ReadText(values, SiteSettingKeys.TwitterUrl, settings.TwitterUrl);
         settings.LinkedInUrl = ReadText(values, SiteSettingKeys.LinkedInUrl, settings.LinkedInUrl);
+        settings.BookingUrl = ReadText(values, SiteSettingKeys.BookingUrl, settings.BookingUrl);
         settings.GitHubUrl = ReadText(values, SiteSettingKeys.GitHubUrl, settings.GitHubUrl);
     }
 
@@ -283,6 +284,7 @@ public static class SiteSettingsMapper
         yield return Row(SiteSettingKeys.MetaKeywords, settings.MetaKeywords, SiteSettingKeys.Groups.Seo);
         yield return Row(SiteSettingKeys.TwitterUrl, settings.TwitterUrl, SiteSettingKeys.Groups.Social);
         yield return Row(SiteSettingKeys.LinkedInUrl, settings.LinkedInUrl, SiteSettingKeys.Groups.Social);
+        yield return Row(SiteSettingKeys.BookingUrl, settings.BookingUrl, SiteSettingKeys.Groups.Social);
         yield return Row(SiteSettingKeys.GitHubUrl, settings.GitHubUrl, SiteSettingKeys.Groups.Social);
     }
 

@@ -16,6 +16,7 @@ import { chromium, Browser, Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { testDbName } from './_testdb';
 
 export const CDP_URL = process.env.CDP_URL ?? '';
 /** Public web host running against the same LOCAL database (the orchestrator's port 5421). */
@@ -33,7 +34,8 @@ export const LOCAL_UPLOADS = process.env.BLOGAPP_LOCAL_UPLOADS
 export const SERVER_UPLOADS = process.env.TB_SERVER_UPLOADS ?? path.join(REPO, 'source/TechieBlog/wwwroot/uploads');
 export const SERVER_UPLOADS_WIN = process.env.TB_SERVER_UPLOADS_WIN ?? 'C:\\1MyCode\\TechieBlog\\source\\TechieBlog\\wwwroot\\uploads';
 
-export const LOCAL_DB = { host: 'localhost', port: '5550', db: 'TechieBlog', user: 'PgVectorAdmin', pass: 'AdminPass@2025' };
+/** The local server, and this run's throwaway tbtest_ database (owner rule 2026-11-30): never the owner's. */
+export const LOCAL_DB = { host: 'localhost', port: '5550', get db(): string { return testDbName(); }, user: 'PgVectorAdmin', pass: 'AdminPass@2025' };
 
 export const USERS = {
   admin: { email: 'Ravi@techieblog.com', password: process.env.TB_PW_ADMIN ?? 'VerifyAdmin#2026', landing: '/admin' },

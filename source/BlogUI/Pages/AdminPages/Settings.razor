@@ -367,6 +367,13 @@
                                            Placeholder="https://github.com/yourusername" data-testid="github-url" />
                                 </FieldContent>
                             </Field>
+                            <Field>
+                                <FieldLabel For="booking-url">Booking link</FieldLabel>
+                                <FieldContent>
+                                    <Input Id="booking-url" Type="InputType.Url" @bind-Value="settings.BookingUrl"
+                                           Placeholder="https://cal.com/yourname" data-testid="booking-url" />
+                                </FieldContent>
+                            </Field>
                         </CardContent>
                     </Card>
                 </div>

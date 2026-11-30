@@ -2,6 +2,9 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/verify',
+  // Owner rule 2026-11-30: no test runs unless TB_SMOKE_DB names a throwaway tbtest_ database and the
+  // site under test serves that database's marker post (tests/verify/_testdb.ts).
+  globalSetup: './tests/verify/_global-setup.ts',
   outputDir: './tests/.artifacts/test-results',   // TechieFlow artifact-location rule (verify-phase §1)
   timeout: 120000,
   expect: { timeout: 30000 },

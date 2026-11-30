@@ -2,9 +2,10 @@ import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import { BASE, login, nav, visualCheck } from './_gates';
 import { execFileSync } from 'child_process';
+import { testDbName } from './_testdb';
 
 /** Read-only psql scalar (the verify phase forbids writes). */
-const dbScalar = (sql: string) => execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql], { encoding: 'utf8' }).trim();
+const dbScalar = (sql: string) => execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql], { encoding: 'utf8' }).trim();
 
 /**
  * verify-phase §4/§4a/§4b for the rows that were still open after the 2026-08-11 verify run.

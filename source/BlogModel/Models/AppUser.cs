@@ -225,6 +225,14 @@ public class AppUser
     public string LinkedInUrl { get; set; } = string.Empty;
 
     /// <summary>
+    /// The owner's appointment-booking link, e.g. a Cal.com or Calendly page
+    /// (<c>BookingUrl VARCHAR(255)</c>, REQ-FN-064). Blank means "none". Same scheme-validation
+    /// caveat as <see cref="TwitterUrl"/>; resolve the public value through
+    /// <see cref="BookingLink.Resolve"/> so the Site Settings value is the fallback.
+    /// </summary>
+    public string BookingUrl { get; set; } = string.Empty;
+
+    /// <summary>
     /// Absolute URL of the user's GitHub profile (<c>GitHubUrl VARCHAR(255)</c>). Same
     /// scheme-validation caveat as <see cref="TwitterUrl"/>.
     /// </summary>

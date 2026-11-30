@@ -4,6 +4,8 @@
  * RUN ONLY AGAINST A THROWAWAY DATABASE: the site under TB_BASE must have been booted by
  * tests/TechieBlog.Tests/Integration/ThrowawaySiteRun.cs, which makes a `tbtest_…` database, adds
  * the 14 published posts "Sample post 01" (newest) … "Sample post 14", and drops it afterwards.
+ * Since 2026-11-30 it also publishes a 15th, "Throwaway database marker", dated 2001 so it is always the
+ * oldest: the test-database guards look for it (tests/verify/_testdb.ts). Page 2 therefore holds five.
  * Nothing here writes to any database. The spec refuses to start unless TB_SMOKE_DB is a tbtest_ name.
  *
  * Environment: TB_BASE (site), TB_SMOKE_DB (the throwaway database's name), TB_SHOTS (screenshot folder).
@@ -137,7 +139,7 @@ test('REQ-UI-075 browse all articles on the home page opens the Blog page', asyn
 test('REQ-UI-075 the Blog page lists every published post newest first, with paging', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await gotoLive(page, '/blog');
-  await expect(page.getByTestId('blog-post-count')).toHaveText('14 posts');
+  await expect(page.getByTestId('blog-post-count')).toHaveText('15 posts');
   const firstPage = page.getByTestId('blog-grid').getByTestId('post-card');
   await expect(firstPage).toHaveCount(10);
   const titles = await page.getByTestId('blog-grid').locator('h3').allInnerTexts();
@@ -146,9 +148,9 @@ test('REQ-UI-075 the Blog page lists every published post newest first, with pag
 
   await page.getByTestId('pagination-page-2').click();
   await expect(page).toHaveURL(/\/blog\/2$/);
-  await expect(page.getByTestId('blog-grid').getByTestId('post-card')).toHaveCount(4);
+  await expect(page.getByTestId('blog-grid').getByTestId('post-card')).toHaveCount(5);
   const second = await page.getByTestId('blog-grid').locator('h3').allInnerTexts();
-  expect(second.map(t => t.trim())).toEqual(['Sample post 11', 'Sample post 12', 'Sample post 13', 'Sample post 14']);
+  expect(second.map(t => t.trim())).toEqual(['Sample post 11', 'Sample post 12', 'Sample post 13', 'Sample post 14', 'Throwaway database marker']);
 
   await page.getByTestId('pagination-previous').click();
   await expect(page).toHaveURL(/\/blog$/);
@@ -156,7 +158,7 @@ test('REQ-UI-075 the Blog page lists every published post newest first, with pag
 
 test('REQ-UI-075 a Blog page address can be opened directly, and past the end says so', async ({ page }) => {
   await gotoLive(page, '/blog/2');
-  await expect(page.getByTestId('blog-grid').getByTestId('post-card')).toHaveCount(4);
+  await expect(page.getByTestId('blog-grid').getByTestId('post-card')).toHaveCount(5);
   await gotoLive(page, '/blog/9');
   await expect(page.getByTestId('blog-empty')).toBeVisible();
   await expect(page.getByTestId('blog-empty-first-page')).toHaveAttribute('href', '/blog');

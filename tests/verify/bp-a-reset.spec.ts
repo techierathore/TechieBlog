@@ -1,9 +1,10 @@
 import { test, expect, Page } from '@playwright/test';
 import { execFileSync } from 'child_process';
 import { BASE, visualCheck } from './_gates';
+import { testDbName } from './_testdb';
 
 const SH = 'tests/.artifacts/build-phase-20261027/a/auth';
-const db = (sql: string) => execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql], { encoding: 'utf8' }).trim();
+const db = (sql: string) => execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql], { encoding: 'utf8' }).trim();
 test.beforeEach(({}, ti) => ti.setTimeout(240000));
 
 async function open(page: Page, url: string, sel: string) {

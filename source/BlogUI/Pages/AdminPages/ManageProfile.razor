@@ -231,6 +231,19 @@
                             </FieldContent>
                         </Field>
 
+                        <Field>
+                            <FieldLabel For="booking">Booking link</FieldLabel>
+                            <FieldContent>
+                                <Input Id="booking"
+                                       Type="InputType.Url"
+                                       @bind-Value="ProfileModel.BookingUrl"
+                                       Placeholder="https://cal.com/yourname"
+                                       Disabled="@IsSaving"
+                                       Class="font-mono"
+                                       data-testid="booking-input" />
+                            </FieldContent>
+                        </Field>
+
                     </CardContent>
                 </Card>
 

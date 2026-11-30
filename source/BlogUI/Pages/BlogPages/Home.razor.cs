@@ -45,6 +45,7 @@ public partial class Home
     private const int FeaturedExcerptLength = 220;
 
     private AppUser? siteOwner;
+    private string? bookingUrl;
     private IReadOnlyList<UserStat> ownerStats = [];
     private IReadOnlyList<BlogPost> latestPosts = [];
     private BlogPost? featuredPost;
@@ -61,6 +62,12 @@ public partial class Home
     /// </summary>
     [Inject]
     public IUserStatsRepo UserStatsRepo { get; set; } = default!;
+
+    /// <summary>
+    /// Site settings cache; supplies the fallback booking link.
+    /// </summary>
+    [Inject]
+    public ISiteSettingsService SiteSettingsService { get; set; } = default!;
 
     /// <summary>
     /// Service supplying the recent published posts.
@@ -87,6 +94,7 @@ public partial class Home
         isLoading = true;
 
         siteOwner = await LoadSiteOwnerAsync();
+        bookingUrl = await LoadBookingUrlAsync();
         ownerStats = siteOwner is null ? [] : await LoadStatsAsync(siteOwner.UserId);
         latestPosts = await LoadLatestPostsAsync();
         featuredPost = await LoadFeaturedPostAsync();
@@ -104,6 +112,23 @@ public partial class Home
         try
         {
             return await UserRepo.GetSiteOwnerAsync();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Resolves the booking link: the owner's profile value first, else the Site Settings value.
+    /// </summary>
+    /// <returns>The link, or null when neither is set or the read fails.</returns>
+    private async Task<string?> LoadBookingUrlAsync()
+    {
+        try
+        {
+            var settings = await SiteSettingsService.GetSettingsAsync();
+            return BookingLink.Resolve(siteOwner?.BookingUrl, settings.BookingUrl);
         }
         catch
         {

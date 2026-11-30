@@ -1,5 +1,6 @@
 import { test, expect, Page, Locator } from '@playwright/test';
 import { execFileSync } from 'child_process';
+import { testDbName } from './_testdb';
 
 /**
  * REQ-FN-032 Cluster H smoke — newsletter send, history, and the unsubscribe link that 404'd.
@@ -36,7 +37,7 @@ const LOG_GLOB = 'C:\\1MyCode\\TechieBlog\\.build-cluster-h\\logs';
 function psql(sql: string): string {
   return execFileSync(
     'docker',
-    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-tAc', sql],
+    ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-tAc', sql],
     { encoding: 'utf8' },
   ).trim();
 }

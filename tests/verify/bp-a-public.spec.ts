@@ -2,6 +2,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { execSync } from 'child_process';
 import { visualCheck } from './_gates';
+import { testDbName } from './_testdb';
 
 /**
  * Build-phase 2026-10-27 cluster A verify (REQ-UI-005..012, 036, 045, 046, 049). Uses fxa- fixtures.
@@ -9,7 +10,7 @@ import { visualCheck } from './_gates';
  */
 const BASE = process.env.TB_BASE ?? 'http://172.18.144.1:5401';
 const OUT = 'tests/.artifacts/build-phase-20261027/a/pubshots';
-const psql = (sql: string) => execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -At -c "${sql}"`).toString().trim();
+const psql = (sql: string) => execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -At -c "${sql}"`).toString().trim();
 
 async function open(page: Page, path: string, ready: string, w = 1280) {
   await page.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });

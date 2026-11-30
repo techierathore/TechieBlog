@@ -1,6 +1,7 @@
 import { test, expect, Page, Locator } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { login as gateLogin } from './_gates';
+import { testDbName } from './_testdb';
 
 /**
  * REQ-NFR-026 Cluster A smoke — NewsletterRepo and SiteSettingRepo, converted to genuine async.
@@ -28,7 +29,7 @@ const BASE = process.env.TB_BASE ?? 'http://localhost:5450';
  */
 function psql(sql: string): string[] {
   const raw = execSync(
-    `docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -A -t -c ${JSON.stringify(sql.replace(/\s+/g, ' ').trim())}`,
+    `docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -A -t -c ${JSON.stringify(sql.replace(/\s+/g, ' ').trim())}`,
     { encoding: 'utf8' });
   return raw.split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
 }

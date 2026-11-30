@@ -1,14 +1,12 @@
 # TechieBlog → TrBlazeUI feedback
 
 ## Summary
-- **Nothing is blocked.** The tracker counts 4 entries (TR-031, TR-076, TR-077, TR-078): 1 open, 0 fixed upstream and not yet re-checked, 3 closed.
-- **Open 2026-11-26: TR-078 (minor, Blocks: no):** a header-less `CardContent` loses its top padding; fixed app-side.
+- **Nothing is blocked.** The tracker counts 4 entries (TR-031, TR-076, TR-077, TR-078): 0 open, 0 fixed upstream and not yet re-checked, 4 closed.
+- **Closed 2026-11-30: TR-078 (minor).** Fixed upstream in 2.2.8 and re-checked here: a header-less `CardContent Class="p-6"` now renders `p-6` with no `pt-0` (bUnit test `CardContentOwnPaddingReplacesDefaultTopPadding`), and 72 screen-widths measured on 2.2.2 and 2.2.8 show no card body moved. The explicit `pt-N` the app names beside `p-N` stays; it is the shadcn convention and a build gate (`CardContentPaddingTests`) keeps both shapes honest.
 - **Closed 2026-11-05: TR-077 (major).** On TrBlazeUI 2.2.2 `SelectValue` no longer crashes the Admin posts list. Last consolidated: 2026-11-05.
 - Every other finding, TR-001 to TR-075 (with sub-findings TR-072b to TR-072d), is a bullet inside the dated sections below, all resolved in library source. None was dropped.
-- **TechieBlog runs TrBlazeUI 2.2.2** since 2026-11-05 (both packages in all three projects; whole-solution build 0 errors). It ran 2.2.1 from 2026-10-29.
-- Re-checked on 2.2.2 (`tests/verify/trblazeui-222-upgrade.spec.ts`, 3 of 3 pass): the posts-list search filters, a row's Delete opens its dialog and deletes, the editor stays usable after a publish, no `RuntimeBinderException` logged. On 2.2.1 the search and Delete failed 1 of 1 each.
-- Re-checked on 2.2.1 (`tests/verify/trblazeui-221-upgrade.spec.ts`): TR-075 and TR-076 hold.
-- None of the three had a workaround here, so no app code changed. The 2.0.3 workaround removals still hold.
+- **TechieBlog runs TrBlazeUI 2.2.8 since 2026-11-30** (both packages in all three projects; whole-solution build 0 errors). It ran 2.2.2 from 2026-11-05 and 2.2.1 from 2026-10-29. No new library defect found on 2.2.8; next free ID is still TR-079.
+- Earlier upgrade re-checks: `tests/verify/trblazeui-222-upgrade.spec.ts` (2.2.2) and `trblazeui-221-upgrade.spec.ts` (2.2.1).
 - Next free ID **TR-079** (the bottom counter line is authoritative).
 
 ## ✅ Resolution — 2026-08-25, TrBlazeUI **2.0.3** (pending publish)
@@ -1881,6 +1879,8 @@ TR-076 recorded 2026-10-27 by *build-phase cluster A (REQ-UI-047).
 TR-077 recorded 2026-11-02 by *devguide (chained from *handoff-phase).
 ### TR-078 - `CardContent`'s default `pt-0` survives a caller's `p-6`, so a header-less card loses its top padding (2.2.2)
 
+> ✅ **Closed 2026-11-30** — re-checked here: 2026-11-30 on TrBlazeUI 2.2.8: a header-less CardContent Class=p-6 renders p-6 with no pt-0 (bUnit pin in BookingLinkRenderTests/CardContentPaddingTests); every screen measured on 2.2.2 and 2.2.8 (69 screen-widths), no card body changed top padding; verify REQ-UI-078 PASS
+
 - **Severity:** minor (visible on every public page with a header-less card)
 - **Blocks:** no — fixed on our side by naming the top padding explicitly (`p-6 pt-6`); a build gate
   (`tests/unit/Ops/CardContentPaddingTests.cs`) keeps it that way
@@ -1901,6 +1901,8 @@ TR-077 recorded 2026-11-02 by *devguide (chained from *handoff-phase).
   `CardHeader + CardContent`. [Likely cause — the merger's source was not read here.]
 
 TR-078 recorded 2026-11-26 by *triage-and-fix.
+
+**Re-checked 2026-11-30 on TrBlazeUI 2.2.8 (REQ-UI-078): FIXED upstream.** A `CardContent` with `Class="p-6"` renders the class list `p-6` — the default `pt-0` is gone (bUnit, `tests/TechieBlog.Tests/Components/BlogUi/BookingLinkRenderTests.cs`). Before/after measurement of every public and admin screen at 1280 and 390 wide (2.2.2 vs 2.2.8): no card body changed its top padding or margin.
 **Next free ID: TR-079.**
 
 > **Note on this file's own "next free ID" bookkeeping:** the task brief that led to TR-073 named

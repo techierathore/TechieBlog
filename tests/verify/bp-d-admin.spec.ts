@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'child_process';
 import { BASE, login, nav } from './_gates';
+import { testDbName } from './_testdb';
 
 /**
  * Build-phase 2026-10-27 cluster D smoke (admin surfaces): REQ-UI-064, REQ-FN-053, REQ-FN-058.
@@ -11,7 +12,7 @@ const OUT = 'tests/.artifacts/build-phase-20261027/d';
 const AUTHORED = ['fxd Zeta', 'fxd Mid', 'fxd Alpha'];
 
 function psql(sql: string): string {
-  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', 'TechieBlog', '-At', '-F', '|', '-c', sql], { encoding: 'utf8' }).trim();
+  return execFileSync('docker', ['exec', 'WinPostgre', 'psql', '-U', 'PgVectorAdmin', '-d', testDbName(), '-At', '-F', '|', '-c', sql], { encoding: 'utf8' }).trim();
 }
 
 async function selectUser(page: import('@playwright/test').Page) {

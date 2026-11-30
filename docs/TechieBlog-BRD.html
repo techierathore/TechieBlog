@@ -106,7 +106,7 @@ h2:hover .anchor-link,h3:hover .anchor-link,h4:hover .anchor-link{opacity:1}
 <div class="layout">
   <nav class="side">
     <h1>TechieBlog — Business Requirements</h1>
-    <div class="sub">Last rendered: 2026-11-27</div>
+    <div class="sub">Last rendered: 2026-11-30</div>
     <div class="group">Contents</div>
     <ol>
         <li><a href="#table-of-contents">Table of Contents</a></li>
@@ -153,7 +153,7 @@ h2:hover .anchor-link,h3:hover .anchor-link,h4:hover .anchor-link{opacity:1}
   </nav>
   <main>
     <h1>TechieBlog — Business Requirements</h1>
-    <div class="subtitle">Rendered 2026-11-27 &middot; source <code>TechieBlog-BRD.md</code></div>
+    <div class="subtitle">Rendered 2026-11-30 &middot; source <code>TechieBlog-BRD.md</code></div>
 
     <div class="toc-inline">
       <div>Contents</div>
@@ -367,7 +367,7 @@ theme repository remains a post-MVP aspiration. The MAUI Blazor Hybrid desktop w
 BRD-94…BRD-97).</p>
 <h2 id="development-status"><a id="4-development-status"></a>4. Development status<a class="anchor-link" href="#development-status">#</a></h2>
 <p>Written by the status gate after every build, verify and handoff; not by hand.</p>
-<p><strong>Snapshot as of 2026-11-27.</strong> Live per-requirement status: <code>PROJECT-STATUS.md</code> and the Requirements Status table in <code>docs/TechieBlog-Checklist.md</code>.</p>
+<p><strong>Snapshot as of 2026-11-30.</strong> Live per-requirement status: <code>PROJECT-STATUS.md</code> and the Requirements Status table in <code>docs/TechieBlog-Checklist.md</code>.</p>
 <table>
 <thead><tr><th>Screen</th><th>Requirements</th><th>Verified</th><th>Open</th><th>Status</th></tr></thead>
 <tbody>
@@ -375,7 +375,7 @@ BRD-94…BRD-97).</p>
 <tr><td>Functional requirements</td><td>49</td><td>49</td><td>0</td><td>Done</td></tr>
 <tr><td>Non-functional</td><td>37</td><td>37</td><td>0</td><td>Done</td></tr>
 <tr><td>Unmapped</td><td>25</td><td>25</td><td>0</td><td>Done</td></tr>
-<tr><td>Other</td><td>6</td><td>6</td><td>0</td><td>Done</td></tr>
+<tr><td>Other</td><td>10</td><td>10</td><td>0</td><td>Done</td></tr>
 <tr><td>Site Settings</td><td>1</td><td>1</td><td>0</td><td>Done</td></tr>
 <tr><td>Admin Dashboard</td><td>1</td><td>1</td><td>0</td><td>Done</td></tr>
 <tr><td>Post page</td><td>2</td><td>2</td><td>0</td><td>Done</td></tr>
@@ -587,7 +587,7 @@ editors.</p>
 Password</em> screens (mockups 14–16). As built, editing and password change live on one consolidated
 profile surface. The <em>My Comments</em> history page was <strong>retired from scope</strong> on 2026-08-06
 (<s>BRD-13</s>) along with reader accounts, so it is not a gap.</p>
-<p><strong>Requirements:</strong> BRD-11, BRD-12</p>
+<p><strong>Requirements:</strong> BRD-11, BRD-12, BRD-118</p>
 <h3 id="f-post-post-authoring-crud"><a id="f-post-post-authoring--crud"></a>F-POST: Post authoring &amp; CRUD<a class="anchor-link" href="#f-post-post-authoring-crud">#</a></h3>
 <p><strong>Personas:</strong> Author, Editor, Admin · <strong>Phase:</strong> 3</p>
 <p>The heart of the product. Authors create posts with a title, Markdown body, excerpt and slug; the
@@ -884,7 +884,7 @@ contribution statistics; and a contact block with email, phone, location and soc
   Owner --&gt; Comm["community stats — UserStats"]
   Owner --&gt; Contact["contact — email, phone, location, socials"]</pre>
 </div>
-<p><strong>Requirements:</strong> BRD-49, BRD-50, BRD-51, BRD-52</p>
+<p><strong>Requirements:</strong> BRD-49, BRD-50, BRD-51, BRD-52, BRD-119</p>
 <h3 id="f-author-multi-author-profiles-removed-2026-08-06"><a id="f-author-multi-author-profiles--removed-2026-08-06"></a><s>F-AUTHOR: Multi-author profiles</s> — REMOVED 2026-08-06<a class="anchor-link" href="#f-author-multi-author-profiles-removed-2026-08-06">#</a></h3>
 <p>A TechieBlog instance is a <strong>personal site</strong>, so a public authors index and per-author public
 profiles are not wanted: <code>/authors</code> and <code>/author/{username}</code> are removed, and post bylines render as
@@ -1004,7 +1004,7 @@ configuration and storage-provider settings.</p>
 <tr><td>(all admin pages)</td><td>see F-* above</td><td>Reached through <code>AdminLayout</code> navigation</td></tr>
 </tbody>
 </table>
-<p><strong>Requirements:</strong> BRD-69, BRD-70</p>
+<p><strong>Requirements:</strong> BRD-69, BRD-70, BRD-118</p>
 <h3 id="f-tpl-template-distribution-developer-experience"><a id="f-tpl-template-distribution--developer-experience"></a>F-TPL: Template distribution &amp; developer experience<a class="anchor-link" href="#f-tpl-template-distribution-developer-experience">#</a></h3>
 <p><strong>Personas:</strong> Template adopter (.NET developer) · <strong>Phase:</strong> 6</p>
 <p>The product <em>is</em> the repository, so the adoption experience is a first-class feature: a GitHub
@@ -1348,6 +1348,12 @@ owner's say, since it is not part of the approved set named here.</p>
 <li><strong>BRD-116</strong> — Every box on a public page that has no heading (rating, author, related-post and listing tiles) shall keep the same space above its content as below it, in light and dark mode and at phone width — screen: Post view and the listing pages, mockup <a href="mockups/02-post-view.html">02-post-view</a> <em>(F-PUB)</em> &lt;!-- added 2026-11-26 --&gt;
 </li>
 <li><strong>BRD-117</strong> — The usage guide's "Set up mail" shall say when a change takes effect: a save in the website's admin on the next mail, a save from BlogApp on the live site within ten minutes; and link the Brevo set-up guide <em>(F-ADMIN)</em> &lt;!-- added 2026-11-26 --&gt;
+</li>
+<li><strong>BRD-118</strong> — Manage profile and Site Settings (SEO &amp; Social tab) shall each have a "Booking link" field beside LinkedIn, X and GitHub, saved and reloaded exactly as those three are (the profile's in the user's own record, the site's in the site settings); a blank field is allowed — screens: Manage profile, mockup <a href="mockups/35-manage-profile.html">35-manage-profile</a>; Site settings, mockup <a href="mockups/32-admin-settings.html">32-admin-settings</a> <em>(F-PROF, F-ADMIN)</em> &lt;!-- added 2026-11-30 --&gt;
+</li>
+<li><strong>BRD-119</strong> — Wherever the site shows the owner's LinkedIn, X and GitHub links — the résumé hero and contact block (on Résumé and on Home) and About's "Connect With Us" row — it shall also show the booking link with a calendar icon and the words "Book a call", opening in a new tab; the link shown is the site owner's profile Booking link, or the Site Settings one when the profile's is blank; when both are blank nothing is shown — screens: Home, mockup <a href="mockups/01-home.html">01-home</a>; Résumé, mockup <a href="mockups/10-resume.html">10-resume</a>; About, mockup <a href="mockups/08-about.html">08-about</a> <em>(F-RESUME, F-PUB)</em> &lt;!-- added 2026-11-30 --&gt;
+</li>
+<li><strong>BRD-120</strong> — The website and BlogApp shall run TrBlazeUI 2.2.8 (both packages, all three projects), and after the update every screen shall still match its mockup: a card's content keeps the space above it that the mockup draws, whether or not it has a heading — every screen with a mockup <em>(F-OPS, F-PUB)</em> &lt;!-- added 2026-11-30 --&gt;
 </li>
 </ul>
 <h2 id="non-functional-requirements"><a id="11-non-functional-requirements"></a>11. Non-functional requirements<a class="anchor-link" href="#non-functional-requirements">#</a></h2>

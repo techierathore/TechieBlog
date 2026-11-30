@@ -12,6 +12,10 @@
 *@
 @page "/about"
 @layout MainLayout
+@using BlogModels
+@using BlogModels.Interfaces
+@inject IBlogUserRepo UserRepo
+@inject ISiteSettingsService SiteSettingsService
 
 <SiteBrandTitle Page="About" Separator=" · " />
 
@@ -103,6 +107,18 @@
                         <LucideIcon Name="file-text" Size="16" />
                         View my resume
                     </Button>
+                    @if (!string.IsNullOrWhiteSpace(bookingUrl))
+                    {
+                        <Button Href="@bookingUrl"
+                                Target="_blank"
+                                rel="noopener noreferrer"
+                                Variant="ButtonVariant.Outline"
+                                Class="rounded-full"
+                                data-testid="about-booking">
+                            <LucideIcon Name="calendar" Size="16" />
+                            Book a call
+                        </Button>
+                    }
                 </div>
             </section>
 
@@ -111,6 +127,26 @@
 </div>
 
 @code {
+    /// <summary>
+    /// The resolved booking link (owner profile value, else Site Settings value); null hides the button.
+    /// </summary>
+    private string? bookingUrl;
+
+    /// <inheritdoc />
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var owner = await UserRepo.GetSiteOwnerAsync();
+            var settings = await SiteSettingsService.GetSettingsAsync();
+            bookingUrl = BookingLink.Resolve(owner?.BookingUrl, settings.BookingUrl);
+        }
+        catch
+        {
+            bookingUrl = null;
+        }
+    }
+
     /// <summary>
     /// Technology chips shown in the "Built With" section.
     /// </summary>

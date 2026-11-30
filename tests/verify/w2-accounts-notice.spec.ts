@@ -11,6 +11,7 @@ import { test, expect, Browser } from '@playwright/test';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 import { loginHard, goTo, fillCommitted, pickSelect } from './vall-authoring-helpers';
+import { testDbName } from './_testdb';
 
 const BASE = process.env.TB_BASE ?? 'http://localhost:5450';
 const SHOTS = 'tests/.artifacts/verify/T3/w2-notice';
@@ -19,7 +20,7 @@ const RUN = Date.now().toString(36);
 const PW = 'Fxv9#Notice2026';
 
 function sql(query: string): string[] {
-  const out = execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d TechieBlog -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`, { encoding: 'utf8' });
+  const out = execSync(`docker exec WinPostgre psql -U PgVectorAdmin -d ${testDbName()} -t -A -F '|' -c "${query.replace(/"/g, '\\"')}"`, { encoding: 'utf8' });
   return out.split('\n').map((r) => r.trim()).filter((r) => r.length > 0);
 }
 
